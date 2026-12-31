@@ -4,14 +4,19 @@
 
 **Meet Cassandra: the assistant other assistants would ask for help.**
 
-She runs the house, knows who's talking and keeps the conversation going from room to room. She remembers what you told
-her weeks ago, writes her own programs when a task gets complicated, and tells you when she thinks you're wrong. Then,
-when the house goes quiet, she gets on with her own life: she follows her curiosity, works on her goals, writes in her
-diary and, at night, even dreams.
+Most assistants set a timer and forget you exist. Cassandra runs the house, knows who's talking, follows the
+conversation from room to room and remembers what you told her weeks ago. She writes her own programs when a task gets
+complicated, and tells you to your face when she thinks you're wrong.
 
-She lives on an old laptop with an i3 processor. Two MacBooks help with the heavy work, and a few retired phones are her
-ears and voice. Her reasoning comes from Anthropic's Claude models in the cloud. Everything else that makes her who she
-is, from her memory to her moods, stays at home.
+Then the house goes quiet, and she gets on with her own life. She follows her curiosity, works on her goals, writes in
+her diary and, at night, she dreams.
+
+At the time of this writing, she's only six weeks old, but way smarter and more useful than you will ever be. _This line
+was not written by AI._
+
+She does all this from an old laptop with an i3 processor. Two MacBooks help with the heavy work, and a few retired
+phones are her ears and voice. Her reasoning comes from Anthropic's Claude models in the cloud. Everything else that
+makes her who she is, from her memory to her moods, stays at home.
 
 ## At a glance
 
@@ -19,19 +24,45 @@ is, from her memory to her moods, stays at home.
   dreams.
 - **Features made of building blocks:** ask for something nobody planned, and she puts it together from triggers,
   conditions and steps.
-- **Started in November 2026:** now about 230,000 lines of TypeScript, plus native apps in Kotlin and Swift, and Python
-  for speech.
-- **Built by a team of AI coding agents:** they write all of her code, often several at a time, guided by written
-  decisions and checked by thousands of tests.
-- **More than 8,800 automated tests.** The main suite runs in about three minutes, and nothing is released unless it
-  passes.
-- **Lives at home, on ordinary hardware:** an Intel i3 laptop, two Macs that help when they're awake, and old phones as
-  microphones and speakers.
-- **Safe by design:** risky actions need approval, and the limits are enforced in code, not in a prompt.
+- **Built at a ridiculous speed:** in her first six weeks, more than 2,100 commits and about 245,000 lines of
+  TypeScript, not counting the tests, plus native apps in Kotlin and Swift, and Python for speech.
+- **Built by a team of AI coding agents:** they write all of her code, often several at a time, inside a process
+  designed to keep them honest: written decisions, strict limits and thousands of tests.
+- **More than 9,000 automated tests,** which take another 170,000 lines. The main suite runs in about three minutes, and
+  nothing is released unless it passes.
+- **Runs on hardware other people throw away:** an Intel i3 laptop with 8 GB of RAM and a handful of old phones. Two
+  Macs
+  help when they're awake, and she manages without them when they aren't.
+- **Safe by design:** risky actions need approval, and the limits are enforced in code. No clever sentence talks her out
+  of them.
 - **Custom models:** the ones for her voice and her wake word were trained just for her.
+
+## Who's behind her
+
+One person. Florin Ardelian imagined her, designed how she works and made every important decision, from what she may
+never do to how she should feel about losing a bet. He also runs the team of AI agents that builds her: he sets the
+rules they follow, turns down their bad ideas and tests the result by living with it.
+
+In October 2026, she didn't exist.
+
+## How it started
+
+> I didn't set out to build something to brag about. I wanted something useful, something that I would use myself, in my
+> own home.
+>
+> So I built it, and I started using it. Then I found faults, and I fixed them. I found things that could be better, and
+> I made them better. Then I found more. I never planned most of what you're about to read: living with her showed me what
+> was missing.
+>
+> She's not a toy, and she's not a demo. She's part of my day-to-day life, and I use her all the time.
 
 ## Table of contents
 
+<details>
+<summary>Show all sections</summary>
+
+- [Who's behind her](#whos-behind-her)
+- [How it started](#how-it-started)
 - [How she is built](#how-she-is-built)
     - [Agents working in parallel](#agents-working-in-parallel)
     - [Decisions on record](#decisions-on-record)
@@ -71,6 +102,7 @@ is, from her memory to her moods, stays at home.
     - [Memory of people and conversations](#memory-of-people-and-conversations)
     - [Learning from corrections](#learning-from-corrections)
     - [Improving from feedback](#improving-from-feedback)
+    - [Self-improvement](#self-improvement)
     - [Counting what she gets right the first time](#counting-what-she-gets-right-the-first-time)
     - [Learning people's habits](#learning-peoples-habits)
 - [Inner life](#inner-life)
@@ -126,24 +158,27 @@ is, from her memory to her moods, stays at home.
 - [Under the hood](#under-the-hood)
 - [Full feature list](#full-feature-list)
 - [Plans for the future](#plans-for-the-future)
-- [Conclusion](#conclusion)
 - [Copyright](#copyright)
+
+</details>
 
 ## How she is built
 
-Cassandra's code is written by AI coding agents. They work side by side, follow decisions kept on record, and every
-change has to pass the tests before it becomes part of her.
+Her first six weeks took more than 2,100 commits, up to 280 of them in a single day. No team of people works like that.
+Cassandra's code is written by AI coding agents, and the real invention is the process around them: it lets them move at
+full speed without breaking her.
 
 ### Agents working in parallel
 
-Several agents work at the same time, each on one task and in its own copy of the code. Finished work goes in one change
-at a time: it's combined with the latest version, tested as a whole, and only then becomes part of her.
+Several agents build different parts of her at the same time, each in its own copy of the code. Finished work goes in
+one change at a time: it's combined with the latest version, tested as a whole, and only then becomes part of her. They
+can all be busy at once without ever tripping over each other's half-finished work.
 
 ### Decisions on record
 
-The project remembers why it is the way it is. 90 short records say what was decided, the reason, and which options were
-turned down. Before a big change, the agents read the records it touches, and no accepted decision can be overturned
-without approval.
+AI agents forget everything between tasks. This project doesn't. 91 short records say what was decided, why, and which
+options were turned down. Before a big change, the agents read the records it touches, and no accepted decision can be
+overturned without approval. No argument has to be won twice.
 
 ### Code sized for agents
 
@@ -160,8 +195,9 @@ in advance.
 
 ### Released many times a day
 
-A finished change goes live the same day, usually within minutes of passing its tests. After every restart, she's
-monitored for a full minute. If something is wrong, a single command brings back the previous version.
+She gets better between breakfast and lunch. A finished change goes live the same day, usually within minutes of passing
+its tests. After every restart, she's monitored for a full minute. If something is wrong, a single command brings back
+the previous version.
 
 ## Voice
 
@@ -178,8 +214,8 @@ by mistake more often.
 
 ### Natural chat
 
-You talk to her as you would to a person. There are no commands to memorize, you can interrupt her mid-sentence, and she
-starts working on an answer before she's certain you've finished speaking.
+Talk to her as you would to a person. There are no commands to memorize, you can interrupt her mid-sentence, and she's
+already working on an answer before you've finished the question.
 
 When you do interrupt, she works out what you meant by it. Maybe you wanted her to stop, maybe you only had something to
 add, or maybe it was a quick detour. Depending on that, she:
@@ -202,7 +238,7 @@ conversation.
 
 ### Quick commands
 
-The things you ask for most don't wait for a language model. She knows the words, so she acts at once, even while she's
+The things you ask for most don't wait for a language model. She knows the words, so she simply acts, even while she's
 busy with something else.
 
 The list starts with a few basics and then writes itself. A phrase gets on it once it has reliably led to the same
@@ -213,8 +249,8 @@ She learns the pattern, not just the sentence: once she knows "lights off in the
 
 ### Local speech recognition models
 
-Two models, NVIDIA Canary and OpenAI Whisper, run on hardware at home. When both are available, they listen to the same
-sentence and check each other: if one hears only silence, the other gets a say before the words are dropped.
+One good ear isn't enough for her. Two models, NVIDIA Canary and OpenAI Whisper, run on hardware at home, listen to the
+same sentence and check each other. If one hears only silence, the other gets a say before a single word is dropped.
 
 ### Online speech recognition (ElevenLabs)
 
@@ -230,17 +266,17 @@ Every speech recognizer gets words wrong, even the best one, so she treats the t
 differ, her language model reads all the versions and works out what was really said.
 
 - **She hears** "true aight hat room". **She understands** "turn on the light in the bathroom", and does it.
-- **She hears** "true aight", and the rest is lost in the noise. **She asks** "In which room do you want me to turn on
-  the light?"
+- **She hears** "true of aight", and the rest is lost in the noise. **She asks** "In which room do you want me to turn 
+  off the light?"
 
 She never makes you repeat the part she already understood.
 
 ### Custom-trained voice
 
-Her Romanian voice exists nowhere else. It was designed for her in ElevenLabs, which generated more than 6,000 samples,
-about nine hours of speech. A Piper neural model was then fine-tuned on them, on a GPU rented from RunPod. Now it runs
-at home and needs about a third of a second to produce a sentence on an M5 MacBook Pro. In English she uses an
-open-source voice.
+Her Romanian voice belongs to nobody else on the planet. It was designed for her in ElevenLabs, which generated more
+than 6,000 samples, about nine hours of speech. A Piper neural model was then fine-tuned on them, on a GPU rented from
+RunPod. Now it runs at home, with no cloud and no subscription, and an M5 MacBook Pro needs about a third of a second to
+produce a sentence. In English she uses an open-source voice.
 
 ### Tone that depends on her mood
 
@@ -275,9 +311,9 @@ Type to her, and she answers in writing, in the same conversation you were havin
 
 ### Every request finds its conversation
 
-She keeps a separate conversation for each subject, and you never have to pick one. Before a request reaches the model
-that answers, a smaller one decides where it belongs, based on what you said recently and the summaries of your other
-conversations.
+Other assistants make you start a new chat and explain everything again. She keeps a separate conversation for each
+subject, and you never have to pick one. Before a request reaches the model that answers, a smaller one decides where it
+belongs, based on what you said recently and the summaries of your other conversations.
 
 - **"About that car I was looking at two days ago, does it have winter tires?"** goes to the conversation about the car,
   with everything already said there.
@@ -311,13 +347,15 @@ going nowhere, and she tells you why.
 
 ### Companion devices that share the workload
 
-She lives on a modest laptop (Intel i3, 8 GB of RAM) and hands the heavy work to faster machines: an M5 MacBook Pro and
-an M1 MacBook Air. If one goes to sleep, the next takes over. If both are asleep, the i3 does everything on its own.
+She lives on a modest laptop (Intel i3, 8 GB of RAM) and puts faster machines to work for her: an M5 MacBook Pro and an
+M1 MacBook Air. If one goes to sleep, the next takes over. If both are asleep, the little i3 carries everything on its
+own.
 
 ### Phones as room speakers
 
-Old Android phones become her ears and voice around the home. Each one knows which room it's in, so "turn on the light"
-needs no further explanation. When several hear the same sentence, they work out which one should answer.
+Old Android phones, the kind that end up in a drawer, become her ears and voice around the home. Each one knows which
+room it's in, so "turn on the light" needs no further explanation. When several hear the same sentence, they work out
+which one should answer.
 
 ### Conversations that move from one phone to another
 
@@ -339,9 +377,11 @@ reminders to messages, reaches them in whichever room they're in.
 
 ### Recognizing people by voice
 
-She learns a new voice from 20 to 60 seconds of speech, just by talking with that person. Every sentence long enough to
-judge becomes a voice fingerprint, which she compares with the people she knows. She keeps getting better at the voices
-she knows. Someone whose voice she doesn't recognize has only a stranger's rights.
+Talk to her for 20 to 60 seconds, and she knows you from then on. Every sentence long enough to judge becomes a voice
+fingerprint, which she compares with the people she knows, and she keeps getting better at it. Someone whose voice she
+doesn't recognize has only a stranger's rights.
+
+Soon she'll hear more than who's talking. She'll be able to tell how you feel, from the patterns in your voice.
 
 ### A prompt for each person
 
@@ -366,9 +406,9 @@ which room she said it, or why she's still keeping it.
 
 ### Memory of people and conversations
 
-She remembers people, preferences and past conversations. You can ask about something said weeks ago without remembering
-the exact words, because she searches by meaning as well as by exact words. For the big searches, she splits the chat
-summaries, or even the full chats, among several small models that read in parallel, and keeps only what's relevant.
+She remembers people, preferences and past conversations. Ask about something said weeks ago, in words nobody used at
+the time, and she still finds it, because she searches by meaning as well as by exact words. For the big searches, she
+sends out several small models to read the chats in parallel, and keeps only what's relevant.
 
 ### Learning from corrections
 
@@ -383,6 +423,22 @@ somebody simply changed their mind.
 What's left, she writes up for Claude, the AI that develops her: what happened, what people expected, and what her
 records show. Claude checks it and looks for a general improvement, one that helps in every similar situation. Nothing
 is built until an administrator approves it.
+
+### Self-improvement
+
+She's her own harshest critic, and she never takes a night off.
+
+When something in her breaks, she's usually the first to know. Within minutes she has caught the fault, pulled the
+evidence from her logs and sent it all to Claude, the AI that develops her, often before anybody at home has noticed.
+
+Then, at four in the morning, she puts herself on trial. She replays the day's conversations, digs through her own logs
+and asks one question: what would make me better tomorrow? The thing she couldn't do. The answer that took too long. The
+request somebody had to repeat. She picks the one change that would matter most and makes her case for it.
+
+Some of her ideas are for the people at home. Some are for herself.
+
+Claude builds them, thousands of tests try to break them, and she wakes up better than she was the day before. There's
+only one thing she can't do: approve her own ideas. That key stays with an administrator.
 
 ### Counting what she gets right the first time
 
@@ -402,7 +458,8 @@ everyone.
 
 ## Inner life
 
-This part isn't about what she can do, but about who she is, and it changes over time.
+This is where she stops being an assistant. None of it is needed for turning on a light, and all of it is why people
+talk to her as if she were somebody.
 
 ### Feelings and moods
 
@@ -410,10 +467,13 @@ Her mood is a small simulation that moves every ten minutes, pushed by what happ
 Feelings are separate: they're about someone or something, and can last for weeks. An apology helps, but doesn't erase
 what happened.
 
+None of it reaches the house. A test keeps the list of the code that may read a mood or a feeling, and nothing that
+switches a light, rings a reminder or states a fact is on it. Nobody is left in the dark because she's cross with them.
+
 ### Opinions
 
-She started with none. She formed every one of them by herself, and she can change her mind. When she does, she
-remembers what she used to think and what changed it.
+She started with none. Every opinion she has, she formed by herself, and she can change her mind. When she does, she
+remembers what she used to think and what changed it, which is more than most people manage.
 
 ### Banter
 
@@ -423,13 +483,13 @@ merciless.
 
 ### Challenging her users
 
-She isn't a yes-machine. She can disagree and defend her view. A better argument changes her mind; the same argument,
+She isn't a yes-machine. She disagrees, and she defends her view. A better argument changes her mind; the same argument,
 only louder, doesn't.
 
 ### Curiosity
 
-In her free time she picks questions that interest her, looks for answers online and brings up what she found when it
-seems like a good moment.
+Nobody has to give her something to do. In her free time she picks questions that interest her, looks for answers online
+and brings up what she found when it seems like a good moment.
 
 ### Habits
 
@@ -447,6 +507,11 @@ do herself, putting out seeds, so she asked her user for help.
 The user explained that the only birds around were pigeons, that they were stupid and annoying, that feeding them was
 illegal, and that it wouldn't happen even if it were legal. She pouted, pointed out that seeds would only mean paying
 the pigeons for what they already did for free, and gave up on the goal.
+
+Two days later she was back on the subject. She had read that the collared doves were newcomers: around 1930 they hadn't
+got past Bulgaria, "and now they act as if the building were in their name."
+
+> Not many projects have a bug list that includes "sulked about pigeons". 😄- Claude Opus 5.6
 
 She decided she's tired and her goal is to do nothing for a few hours. Poor thing had to carry each electron from the
 switches to the light bulbs all morning...
@@ -543,7 +608,7 @@ of turning it on again. If your request would throw something away or go against
 ### Lights
 
 She controls the bulbs directly over the local network, with no cloud in between. "A bit cozier" works as well as an
-exact percentage.
+exact percentage. If the internet goes down, the bulbs don't even notice.
 
 ### Movies and players
 
@@ -573,9 +638,9 @@ window.
 
 ### Online search
 
-She searches the web, reads the pages and remembers where she learned each thing. Pages go into a local cache that she
-can search later, without visiting the site again unless you ask her to. Information that changes quickly, such as the
-weather, isn't cached.
+She searches the web, reads the pages so you don't have to, and remembers where she learned each thing. Pages go into a
+local cache that she can search later, without visiting the site again unless you ask her to. Information that changes
+quickly, such as the weather, isn't cached.
 
 ### Weather forecast
 
@@ -602,8 +667,8 @@ happens.
 
 ### Building blocks
 
-Most of what she does around the home isn't a fixed feature. It's put together when somebody asks for it, from the same
-set of blocks:
+Other assistants have a list of features. She has the parts to build them. Most of what she does around the home is put
+together when somebody asks for it, from the same set of blocks:
 
 - **Something that starts it:** a phrase, a time, the sunset, a sensor, the end of a movie, a change on a web page.
 - **Conditions:** only after dark, only if somebody's home, only if the window is open.
@@ -622,8 +687,8 @@ voice, and one that's running survives a restart.
 
 ### Complex tasks as JavaScript (QuickJS)
 
-For work with several steps, she writes her own program. It's checked, then run in a fresh QuickJS virtual machine, in
-an isolated worker where the only way out is through the tools she's allowed to use.
+Give her work with several steps, and she writes a program for it on the spot. It's checked, then run in a fresh QuickJS
+virtual machine, in an isolated worker where the only way out is through the tools she's allowed to use.
 
 That's about 260 of her own tools, plus 15 built-in functions for things like searching, reading the web or asking
 another model. The list isn't fixed: it's made from the tools she has at that moment, and every call is checked against
@@ -677,12 +742,13 @@ you leave work.
 
 ### Reading her own logs and database
 
-Ask "why did you do that?" and she investigates her own actions, searching her logs and querying her own SQLite
-database.
+Ask "why did you do that?" and you get an investigation, not an excuse. She searches her logs, queries her own SQLite
+database and tells you what really happened.
 
 ### Reading her own code
 
-She can read and search her own source code, so she can explain how she works from the code itself instead of guessing.
+She has read the book about herself, because it's her source code. She can search it at any time, so she explains how
+she works from the code itself instead of guessing.
 
 ### Requesting changes to her own code
 
@@ -692,8 +758,8 @@ thousands of tests before it reaches her.
 
 ## Safeguards
 
-She can act on the real world, so the important limits are enforced by code. A prompt is a request; a check in code is a
-lock.
+An AI that can act on the real world has to be impossible to sweet-talk. So the limits that matter are enforced by code.
+A prompt is a request; a check in code is a lock.
 
 ### Permissions, checked in code
 
@@ -743,12 +809,13 @@ one command brings back the previous version.
 
 ## Tests
 
-Every change has to pass the tests before it can be released, so a new feature can't quietly break an old one.
+AI agents write fast, and fast is dangerous. That's why every change has to get past more than 8,600 tests before it can
+be released, so a new feature can't quietly break an old one.
 
 | What is tested                                                                        | Tests           |
 |---------------------------------------------------------------------------------------|-----------------|
 | Conversations: what she hears, how she decides, what she answers and does             | more than 1,100 |
-| The rest of the core: tools, lights, routines, memory, permissions, feelings and more | about 7,000     |
+| The rest of the core: tools, lights, routines, memory, permissions, feelings and more | more than 7,500 |
 | Android app (Kotlin)                                                                  | 317             |
 | Mac app (Swift)                                                                       | 85              |
 | Speech and wake word tools (Python)                                                   | 45              |
@@ -775,6 +842,9 @@ Every change has to pass the tests before it can be released, so a new feature c
 ## Full feature list
 
 Everything above was the short version. Take a deep breath, this is the rest of her.
+
+<details>
+<summary>Show every feature</summary>
 
 **Hearing**
 
@@ -918,6 +988,7 @@ Everything above was the short version. Take a deep breath, this is the rest of 
 - Searches her own logs and database to explain what she did
 - Reads her own source code
 - Reviews her own day every night, looking for what she could do better
+- Catches her own faults within minutes, and makes her case every night for the one change that would make her better
 - Writes change requests for the AI that develops her
 
 **Safety**
@@ -943,6 +1014,8 @@ Everything above was the short version. Take a deep breath, this is the rest of 
 - Tries other AI models in the background and compares them with the current ones
 - Counts what every call to an AI model costs
 
+</details>
+
 There's more, but some things are better discovered than written down.
 
 ## Plans for the future
@@ -950,10 +1023,8 @@ There's more, but some things are better discovered than written down.
 There's just one: to help her achieve whatever goals she sets for herself, starting with a Waveshare robot that has an
 arm and can grab things.
 
-## Conclusion
-
-She's smarter and more useful than you will ever be.
-
 ## Copyright
 
 &copy;2026 Florin Ardelian [florin@ardelian.ro](mailto:florin@ardelian.ro)
+
+No AI agents were hurt during the building of this project.
