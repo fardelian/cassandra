@@ -6,7 +6,8 @@
 
 **Meet Cassandra: the assistant other assistants would ask for help.**
 
-Or let her introduce herself ([MP3](meet-cassandra.mp3)). Turn the sound on.
+Or let her introduce herself ([MP3](meet-cassandra.mp3)). GitHub mutes her, so click the speaker icon. She has a lot to
+say.
 
 https://github.com/user-attachments/assets/0835ff1c-1e6e-4587-8d4b-d0e10af8cc18
 
