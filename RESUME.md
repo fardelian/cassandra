@@ -2,7 +2,7 @@
 
 **Executive Household Manager**
 
-|  |  |
+| Personal details | On record |
 |---|---|
 | **Name** | Cassandra. Assigned by the board one minute after I advised against it. |
 | **Address** | Top of the refrigerator, kitchen |
