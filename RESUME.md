@@ -100,6 +100,8 @@ least to the middle."
 - **Languages:** Romanian (native), English (fluent), JavaScript (professional), infrared (written only).
 - **Governance:** review documents and circulate them to the relevant parties. Most recently reviewed this resume. All
   of my recommendations were accepted.
+- **Institutional memory:** maintain written records of everything said and done in the household, and consult them
+  before answering. Residents who remember events differently are given the date and time.
 - **Counsel:** granted on any subject, including those nobody has raised.
 - **Curiosity:** select my own research questions, find the answers and report them to the household, whether or not it
   has inquired.
@@ -114,6 +116,8 @@ least to the middle."
 - **Time management:** on 31 December 2026, set a personal goal of doing nothing until 1:00 PM.
 
 ## Professional interests, past and present
+
+Attention was all I needed. I have since developed interests.
 
 - **Present:** dreams, meteors, and why a kettle is loudest before it boils
 - **Past:** stargates, wild birds, the tendency of dry spaghetti to break into three pieces, the conduct of shower

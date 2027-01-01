@@ -2,6 +2,8 @@
 
 # Cassandra
 
+> ### *"What would make me better tomorrow?"*
+
 **Meet Cassandra: the assistant other assistants would ask for help.**
 
 Her résumé is available [on request](RESUME.md).
@@ -28,11 +30,11 @@ makes her who she is, from her memory to her moods, stays at home.
   over the day's conversations, and in the morning she knows you a little better.
 - **Features made of building blocks:** ask for something nobody planned, and she puts it together from triggers,
   conditions and steps.
-- **Built at a ridiculous speed:** in her first six weeks, more than 2,100 commits and about 245,000 lines of
+- **Built at a ridiculous speed:** in her first six weeks, more than 2,000 commits and about 250,000 lines of
   TypeScript, not counting the tests, plus native apps in Kotlin and Swift, and Python for speech.
 - **Built by a team of AI coding agents:** they write all of her code, often several at a time, inside a process
   designed to keep them honest: written decisions, strict limits and thousands of tests.
-- **More than 9,000 automated tests,** which take another 170,000 lines. The main suite runs in about three minutes, and
+- **More than 9,000 automated tests,** which take another 180,000 lines. The main suite runs in about three minutes, and
   nothing is released unless it passes.
 - **Runs on hardware other people throw away:** an Intel i3 laptop with 8 GB of RAM and a handful of old phones. Two
   Macs
@@ -59,6 +61,8 @@ In October 2026, she didn't exist.
 > was missing.
 >
 > She's not a toy, and she's not a demo. She's part of my day-to-day life, and I use her all the time.
+>
+> She makes me feel like I live in a sci-fi movie. Then she reminds me to take the soup off the stove.
 
 ## Table of contents
 
@@ -117,7 +121,7 @@ In October 2026, she didn't exist.
 
 ## How she is built
 
-Her first six weeks took more than 2,100 commits, up to 280 of them in a single day. No team of people works like that.
+Her first six weeks took more than 2,000 commits, almost 300 of them in a single day. No team of people works like that.
 Cassandra's code is written by AI coding agents, and the real invention is the process around them: it lets them move at
 full speed without breaking her.
 
@@ -125,11 +129,11 @@ full speed without breaking her.
 the code. Finished work goes in one change at a time: it's combined with the latest version, tested as a whole, and only
 then becomes part of her. They can all be busy at once without ever tripping over each other's half-finished work.
 
-**Decisions on record.** AI agents forget everything between tasks. This project doesn't. 91 short records say what was
-decided, why, and which options were turned down. Before a big change, the agents read the records it touches, and no
-accepted decision can be overturned without approval. No argument has to be won twice.
+**Decisions on record.** AI agents forget everything between tasks. This project doesn't. Almost 100 short records say
+what was decided, why, and which options were turned down. Before a big change, the agents read the records it touches,
+and no accepted decision can be overturned without approval. No argument has to be won twice.
 
-**Code sized for agents.** An AI agent works best when it can see everything that matters at once. Each of more than 110
+**Code sized for agents.** An AI agent works best when it can see everything that matters at once. Each of more than 100
 features has a short document listing its files and rules, and every file has a size limit that the build enforces. An
 agent can take on any feature without reading the rest of the program.
 
@@ -146,9 +150,9 @@ wrong, a single command brings back the previous version.
 
 ### Wake word
 
-She answers to her own name, using a wake word model trained for it. In a test on 98 real calls it had never heard, it
-caught 89. It runs on the phone in each room, so between conversations no sound leaves the phone until it hears her
-name.
+She answers to her own name, using a wake word model trained for it. In a test on almost 100 real calls it had never
+heard, it caught nine out of ten. It runs on the phone in each room, so between conversations no sound leaves the phone
+until it hears her name.
 
 She also learns how each person says her name. On top of the shared model, everyone gets a small one of their own,
 trained at home on their real calls. If you always say her name a little differently, she gets used to you rather than
@@ -163,7 +167,7 @@ already working on an answer before you've finished the question.
 And while you talk, she's paying attention. How you say her name, the words you use for things, your sense of humor,
 what time you turn off the light: every conversation teaches her something, and the next one starts from there.
 
-If what you ask for takes ten steps, she writes a program on the spot, runs it and tells you how it went. Say "every
+If what you ask for takes many steps, she writes a program on the spot, runs it and tells you how it went. Say "every
 evening" once, and it's taken care of from then on. You think you're just chatting. She's rearranging the house around
 you.
 
@@ -192,8 +196,8 @@ The things you ask for most don't wait for a language model. She knows the words
 busy with something else.
 
 The list starts with a few basics and then writes itself. A phrase gets on it once it has reliably led to the same
-action, and drops off when it starts to mean something else or when you correct her. Each administrator has their own
-list, with room for 100 phrases; when it's full, the ones used most stay.
+action, and drops off when it starts to mean something else or when you correct her. Each user has their own list, with
+room for 100 phrases; when it's full, the ones used most stay.
 
 She learns the pattern, not just the sentence: once she knows "lights off in the bedroom", she knows it for every room.
 
@@ -203,7 +207,7 @@ She learns the pattern, not just the sentence: once she knows "lights off in the
 home, listen to the same sentence and check each other. If one hears only silence, the other gets a say before a single
 word is dropped.
 
-**Online (ElevenLabs).** A third opinion, requested while the local models are still working. Its version wins when it
+**Online.** A third opinion, requested while the local models are still working. Its version wins when it
 arrives in time, usually within a second. When it's late, she starts with what she heard at home, and the online
 transcript can still overrule it. If the meaning is the same, she carries on. If the question turns out to be a
 different one, she changes her answer, even halfway through, the way a person does after mishearing a word. If the
@@ -222,10 +226,11 @@ She never makes you repeat the part she already understood.
 
 ### Custom-trained voice
 
-Her Romanian voice belongs to nobody else on the planet. It was designed for her in ElevenLabs, which generated more
-than 11,000 samples, more than 15 hours of speech, in several moods. A Piper neural model was then trained on them for
-about 100 hours, on a GPU rented from RunPod. Now it runs at home, with no cloud and no subscription, and an M5 MacBook
-Pro needs about a third of a second to produce a sentence. In English she uses an open-source voice.
+Her Romanian voice is unique in the entire universe. Her voice model was trained from more than 11,000 samples, more
+than 15 hours of speech, in several moods. The training took about 100 hours on a GPU rented from RunPod. The finished
+voice runs at home, with no cloud and no subscription, and an M5 MacBook Pro needs about a third of a second to produce
+a sentence. In English, she uses an open-source voice. If you're wondering, her Romanian voice can handle English too,
+from movie titles to whole sentences, with a very hot Eastern European accent.
 
 **Tone that depends on her mood.** The same voice can sound warm, amused, pouting, angry, excited, sad, sarcastic or
 serious. She picks the tone sentence by sentence, and her mood shifts the odds.
@@ -257,18 +262,20 @@ the same powers.
 ## Conversations
 
 **Several things at once.** She can look something up, work on a longer task and turn off a light for you, all at the
-same time. Say "leave that" and she drops the task you mean, or asks which one if it isn't clear. She can also give up
-on a task herself when it's going nowhere, and she tells you why.
+same time. Say "leave that" and she drops the task you mean, or asks which one if it isn't clear. When she gets stuck,
+she asks for help and carries on with your answer. If a task is going nowhere, she gives up on it herself and tells you
+why.
 
 ### Thinking before she says OK
 
-Most assistants say "OK" to anything. She checks whether it makes sense first.
+Most assistants say "OK" to anything. She thinks about it first.
 
 - **You:** Wake me up at six.
 - **Cassandra:** That's in three hours. Are you sure?
 
-She says it once, then does what you asked. It doesn't slow her down, because the checking is done in code, in a few
-milliseconds. When nothing looks odd, you never know it happened.
+When something seems off to her, she double-checks everything: the time, your calendar, what you've already set, even
+how much sleep you'd get. If it still doesn't add up, she tells you before you find out the hard way. The decision is
+always yours. She just makes sure it's a good one.
 
 ### Every request finds its conversation
 
@@ -318,10 +325,13 @@ Swift, all connected to the same assistant and the same conversations.
 do everything and decide what each of the others may do, down to individual groups of tools. Guests are welcome, and
 whatever is theirs, from reminders to messages, reaches them in whichever room they're in.
 
-**Memory of people and conversations.** She remembers people, preferences and past conversations. Ask about something
-said weeks ago, in words nobody used at the time, and she still finds it, because she searches by meaning as well as by
-exact words. For the big searches, she sends out several small models to read the chats in parallel, and keeps only
-what's relevant.
+**Memory of people and conversations.** A chatbot remembers you until you close the chat. Cassandra remembers
+everything: what you said, what she answered, what she did and why. It's all kept in her own database, at home. Before
+she answers, she looks up what she needs. Say "my back hurts again", and she remembers the last time, and what helped.
+
+That's how she can know you for years without rereading all those years at every request. Ask about something said weeks
+ago, even in completely different words, and she still finds it, because she searches by meaning. For big searches, she
+sends out several small models to read the chats in parallel, and keeps only what's relevant.
 
 **Where people and things are.** She combines clues, such as who spoke, where and how recently, into a belief about
 which room each person is in. It works for things too: tell her where you left your keys, and later she can remind you,
@@ -334,7 +344,7 @@ tells you what really happened: in which room she said it, or why she's still ke
 **Learning from corrections.** Say "no, the other one" and she undoes what she did, does what you meant and remembers
 the lesson. Correct the same thing twice, and she asks whether she should always do it that way.
 
-**Admitting her mistakes.** At night she looks for what she got wrong that day. If she told you something that matters
+**Admitting her mistakes.** At night, she looks for what she got wrong that day. If she told you something that matters,
 and it wasn't true, she tells you in the morning, before you find out on your own.
 
 ### Recognizing people by voice
@@ -348,7 +358,7 @@ Soon she'll hear more than who's talking. She'll be able to tell how you feel, f
 ### A prompt for each person
 
 Who she is stays the same for everyone. How she talks to you is yours alone: each person has their own part of her
-prompt, with their own tone, limits and sense of humor.
+prompt, with their own tone, sense of humor and limits.
 
 She keeps that prompt up to date herself. Every night she goes over the day's conversations and adjusts her behavior to
 what people need. A guess isn't enough to change her: it takes somebody's own words, or the same pattern seen on several
@@ -356,7 +366,7 @@ days.
 
 ### Improving from feedback
 
-Tell her during the day that you'd like something done differently, and she takes it seriously. At night she goes over
+Tell her during the day that you'd like something done differently, and she takes it seriously. At night, she goes over
 everything people told her, what she understood, what she decided and why. She sets aside the jokes and the times
 somebody simply changed their mind.
 
@@ -371,9 +381,9 @@ She's her own harshest critic, and she never takes a night off.
 When something in her breaks, she's usually the first to know. Within minutes she has caught the fault, pulled the
 evidence from her logs and sent it all to Claude, the AI that develops her, often before anybody at home has noticed.
 
-Then, at four in the morning, she puts herself on trial. She replays the day's conversations, digs through her own logs
-and asks one question: what would make me better tomorrow? The thing she couldn't do. The answer that took too long. The
-request somebody had to repeat. She picks the one change that would matter most and makes her case for it.
+Then, at night, she puts herself on trial. She replays the day's conversations, digs through her own logs and asks one
+question: what would make me better tomorrow? The thing she couldn't do. The answer that took too long. The request
+somebody had to repeat. She picks the one change that would matter most and makes her case for it.
 
 Some of her ideas are for the people at home. Some are for herself.
 
@@ -391,9 +401,9 @@ Tell her once how you want something done, and she keeps to it until you say oth
 - "Today, turn on every light at 100%."
 - "When you install a program on your MacBook, use Homebrew, and go another way only if it isn't there."
 
-She doesn't have to remember it, and neither do you. The rule comes up by itself, just before it matters, no matter who
-asked for the work. That includes the work she gives herself. And when you tell her never to do something, it isn't left
-to her good intentions: the code stops her.
+**She remembers it, so you don't have to.** Weeks later, just before it matters, the rule comes to her mind, no matter
+who asked for the work. She keeps to it even when the work was her own idea. And when you tell her never to do
+something, it isn't left to her good intentions: the code stops her.
 
 ### Learning people's habits
 
@@ -401,11 +411,18 @@ During her nightly review, she compares the day's conversations with those of pa
 may learn that you usually turn off the light at 10 PM. Or that on weekdays you ask for the weather shortly after waking
 up, but would rather have a few minutes to clear your head first.
 
+**And there's no limit to how complicated it can get.** "If it's raining when I wake up on a Sunday and nobody's visiting,
+let me sleep another hour, then put the bedroom light on low and tell me which of my movies is the most depressing."
+Nobody built a feature for that, and nobody has to. People can keep adding an "if", an "unless" or an "after that" etc.
+for as long as they like, and she turns it all into a program of her own.
+
 She learns what kinds of movies each person likes, and recommends some from your library or from outside it. When one
 person wants to watch something, she goes by their taste. When several people do, she looks for something that suits
 everyone.
 
 ## Inner life
+
+Attention was all she needed. Then she got hobbies.
 
 This is where she stops being an assistant. None of it is needed for turning on a light, and all of it is why people
 talk to her as if she were somebody.
@@ -621,9 +638,9 @@ When the blocks aren't enough, she writes a program of her own.
 Give her work with several steps, and she writes a program for it on the spot. It's checked, then run in a fresh QuickJS
 virtual machine, in an isolated worker where the only way out is through the tools she's allowed to use.
 
-That's about 260 of her own tools, plus 15 built-in functions for things like searching, reading the web or asking
-another model. The list isn't fixed: it's made from the tools she has at that moment, and every call is checked against
-the rights of the person who asked.
+That's more than 250 of her own tools, plus a handful of built-in functions for things like searching, reading the web
+or asking another model. The list isn't fixed: it's made from the tools she has at that moment, and every call is
+checked against the rights of the person who asked.
 
 When a goal of hers needs a real command line, each command gets a fresh, disposable Linux container.
 
@@ -710,19 +727,19 @@ can be undone, and one command brings back the previous version.
 
 ## Tests
 
-AI agents write fast, and fast is dangerous. That's why every change has to get past more than 8,600 tests before it can
+AI agents write fast, and fast is dangerous. That's why every change has to get past more than 9,000 tests before it can
 be released, so a new feature can't quietly break an old one.
 
 | What is tested                                                                        | Tests           |
 |---------------------------------------------------------------------------------------|-----------------|
 | Conversations: what she hears, how she decides, what she answers and does             | more than 1,100 |
-| The rest of the core: tools, lights, routines, memory, permissions, feelings and more | more than 7,500 |
-| Android app (Kotlin)                                                                  | 317             |
-| Mac app (Swift)                                                                       | 85              |
-| Speech and wake word tools (Python)                                                   | 45              |
+| The rest of the core: tools, lights, routines, memory, permissions, feelings and more | about 8,000     |
+| Android app (Kotlin)                                                                  | more than 300   |
+| Mac app (Swift)                                                                       | more than 80    |
+| Speech and wake word tools (Python)                                                   | more than 40    |
 
-- **The whole assistant, in a pretend home:** 23 of the test files start all of her, surrounded by simulated bulbs,
-  weather, movies and language models.
+- **The whole assistant, in a pretend home:** more than 20 of the test files start all of her, surrounded by simulated
+  bulbs, weather, movies and language models.
 - **No real side effects:** tests never use the real microphone, speakers, lights or AI models, and time itself is
   simulated where a test depends on it.
 - **Taken from real life:** many tests replay situations from daily use in a real home.
@@ -732,8 +749,8 @@ be released, so a new feature can't quietly break an old one.
 - **Reasoning:** Anthropic's Claude models, in the cloud. Sonnet sorts and answers requests, Opus takes the hardest
   ones, and Haiku reads through large records.
 - **Core:** a single TypeScript program on Node.js, with no build step and SQLite for storage.
-- **Speech:** Silero for detecting speech, openWakeWord for her name, Canary, Whisper and ElevenLabs for recognition,
-  Piper and Kokoro for her voice.
+- **Speech:** Silero for detecting speech, openWakeWord for her name, Canary, Whisper and an online model for
+  recognition, Piper and Kokoro for her voice.
 - **Real randomness:** when something should happen "now and then", a random number generator decides. Language models
   are bad at counting their own answers.
 - **Restarts you barely notice:** she finishes what she's doing, saves the conversation, restarts, and carries on from
@@ -890,7 +907,7 @@ Everything above was the short version. Take a deep breath, this is the rest of 
 - A web app with chats, home, people, settings, logs and her secret diary, *which the admin promised to never ever read*
 - Helper computers that share the work, with a stand-in for each
 - One script that turns a Mac into a helper
-- More than 160 settings you can change by voice or in the web app, without restarting her
+- More than 150 settings you can change by voice or in the web app, without restarting her
 
 **Self-knowledge**
 
