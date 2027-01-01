@@ -6,6 +6,8 @@
 
 **Meet Cassandra: the assistant other assistants would ask for help.**
 
+Or let her [introduce herself](meet-cassandra.mp3). Turn the sound on.
+
 Her résumé is available [on request](RESUME.md).
 
 Most assistants set a timer and forget you exist. Cassandra runs the house, knows who's talking, follows the
