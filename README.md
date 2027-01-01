@@ -24,6 +24,8 @@ makes her who she is, from her memory to her moods, stays at home.
 
 - **A home assistant with an inner life.** She runs the house, and she also has moods, opinions, habits, goals and
   dreams.
+- **She gets to know you:** your voice, your habits, your taste in movies and your sense of humor. Every night she goes
+  over the day's conversations, and in the morning she knows you a little better.
 - **Features made of building blocks:** ask for something nobody planned, and she puts it together from triggers,
   conditions and steps.
 - **Built at a ridiculous speed:** in her first six weeks, more than 2,100 commits and about 245,000 lines of
@@ -66,96 +68,45 @@ In October 2026, she didn't exist.
 - [Who's behind her](#whos-behind-her)
 - [How it started](#how-it-started)
 - [How she is built](#how-she-is-built)
-    - [Agents working in parallel](#agents-working-in-parallel)
-    - [Decisions on record](#decisions-on-record)
-    - [Code sized for agents](#code-sized-for-agents)
-    - [Measured, not guessed](#measured-not-guessed)
-    - [Released many times a day](#released-many-times-a-day)
 - [Voice](#voice)
     - [Wake word](#wake-word)
     - [Natural chat](#natural-chat)
     - [Knowing when you're not talking to her](#knowing-when-youre-not-talking-to-her)
     - [Quick commands](#quick-commands)
-    - [Local speech recognition models](#local-speech-recognition-models)
-    - [Online speech recognition (ElevenLabs)](#online-speech-recognition-elevenlabs)
+    - [Speech recognition](#speech-recognition)
     - [Understanding misheard words](#understanding-misheard-words)
     - [Custom-trained voice](#custom-trained-voice)
-    - [Tone that depends on her mood](#tone-that-depends-on-her-mood)
     - [Languages](#languages)
 - [Text](#text)
-    - [Text input](#text-input)
-    - [Text output](#text-output)
 - [Conversations](#conversations)
+    - [Thinking before she says OK](#thinking-before-she-says-ok)
     - [Every request finds its conversation](#every-request-finds-its-conversation)
     - [How conversations end, and continue](#how-conversations-end-and-continue)
-    - [Summaries and search](#summaries-and-search)
-    - [Several things at once](#several-things-at-once)
 - [Devices](#devices)
-    - [Companion devices that share the workload](#companion-devices-that-share-the-workload)
-    - [Phones as room speakers](#phones-as-room-speakers)
-    - [Conversations that move from one phone to another](#conversations-that-move-from-one-phone-to-another)
-    - [Web, Android and Mac apps](#web-android-and-mac-apps)
 - [People](#people)
-    - [Multiple users and guests](#multiple-users-and-guests)
     - [Recognizing people by voice](#recognizing-people-by-voice)
     - [A prompt for each person](#a-prompt-for-each-person)
-    - [Where people and things are](#where-people-and-things-are)
-    - [Passing on a message](#passing-on-a-message)
-    - [Memory of people and conversations](#memory-of-people-and-conversations)
-    - [Learning from corrections](#learning-from-corrections)
     - [Improving from feedback](#improving-from-feedback)
     - [Self-improvement](#self-improvement)
-    - [Counting what she gets right the first time](#counting-what-she-gets-right-the-first-time)
+    - [Doing things your way](#doing-things-your-way)
     - [Learning people's habits](#learning-peoples-habits)
 - [Inner life](#inner-life)
     - [Feelings and moods](#feelings-and-moods)
-    - [Opinions](#opinions)
-    - [Banter](#banter)
-    - [Challenging her users](#challenging-her-users)
-    - [Curiosity](#curiosity)
-    - [Habits](#habits)
     - [Goals](#goals)
-    - [Asking for help](#asking-for-help)
     - [Starting conversations](#starting-conversations)
     - [Making bets](#making-bets)
     - [Inventing a game](#inventing-a-game)
-    - [Dreams](#dreams)
-    - [Secret diary](#secret-diary)
 - [Around the home](#around-the-home)
-    - [The layout of the house](#the-layout-of-the-house)
     - [Understanding what you need](#understanding-what-you-need)
-    - [Looking before acting](#looking-before-acting)
-    - [Lights](#lights)
-    - [Movies and players](#movies-and-players)
-    - [TV and air conditioning (infrared remote)](#tv-and-air-conditioning-infrared-remote)
-    - [Temperature and humidity](#temperature-and-humidity)
-    - [Doors and windows](#doors-and-windows)
 - [Information](#information)
-    - [Online search](#online-search)
-    - [Weather forecast](#weather-forecast)
-    - [Weather alerts](#weather-alerts)
+    - [Keeping an eye on things](#keeping-an-eye-on-things)
     - [Email and calendar](#email-and-calendar)
-    - [Watching pages, prices and events](#watching-pages-prices-and-events)
 - [Automation](#automation)
     - [Building blocks](#building-blocks)
-    - [Routines](#routines)
     - [Complex tasks as JavaScript (QuickJS)](#complex-tasks-as-javascript-quickjs)
-    - [Her own MacBook Air](#her-own-macbook-air)
-    - [Timers, reminders and alarms](#timers-reminders-and-alarms)
     - [Reminders at a place](#reminders-at-a-place)
 - [Self-knowledge](#self-knowledge)
-    - [Reading her own logs and database](#reading-her-own-logs-and-database)
-    - [Reading her own code](#reading-her-own-code)
-    - [Requesting changes to her own code](#requesting-changes-to-her-own-code)
 - [Safeguards](#safeguards)
-    - [Permissions, checked in code](#permissions-checked-in-code)
-    - [Approval before risky actions](#approval-before-risky-actions)
-    - [Protection from prompt injection](#protection-from-prompt-injection)
-    - [No shopping](#no-shopping)
-    - [Isolated code](#isolated-code)
-    - [Privacy](#privacy)
-    - [Always possible to stop](#always-possible-to-stop)
-    - [Recovery](#recovery)
 - [Tests](#tests)
 - [Under the hood](#under-the-hood)
 - [Full feature list](#full-feature-list)
@@ -170,36 +121,26 @@ Her first six weeks took more than 2,100 commits, up to 280 of them in a single 
 Cassandra's code is written by AI coding agents, and the real invention is the process around them: it lets them move at
 full speed without breaking her.
 
-### Agents working in parallel
+**Agents working in parallel.** Several agents build different parts of her at the same time, each in its own copy of
+the code. Finished work goes in one change at a time: it's combined with the latest version, tested as a whole, and only
+then becomes part of her. They can all be busy at once without ever tripping over each other's half-finished work.
 
-Several agents build different parts of her at the same time, each in its own copy of the code. Finished work goes in
-one change at a time: it's combined with the latest version, tested as a whole, and only then becomes part of her. They
-can all be busy at once without ever tripping over each other's half-finished work.
+**Decisions on record.** AI agents forget everything between tasks. This project doesn't. 91 short records say what was
+decided, why, and which options were turned down. Before a big change, the agents read the records it touches, and no
+accepted decision can be overturned without approval. No argument has to be won twice.
 
-### Decisions on record
+**Code sized for agents.** An AI agent works best when it can see everything that matters at once. Each of more than 110
+features has a short document listing its files and rules, and every file has a size limit that the build enforces. An
+agent can take on any feature without reading the rest of the program.
 
-AI agents forget everything between tasks. This project doesn't. 91 short records say what was decided, why, and which
-options were turned down. Before a big change, the agents read the records it touches, and no accepted decision can be
-overturned without approval. No argument has to be won twice.
+**Measured, not guessed.** How should she understand a request about the lights: by following a list of rules, or by
+using her own judgment? The agents build both and compare them on a set of deliberately difficult requests. Judgment
+does at least as well and needs no list to maintain, so that's what she uses. She understands what people mean, not just
+the phrases somebody thought of in advance.
 
-### Code sized for agents
-
-An AI agent works best when it can see everything that matters at once. Each of more than 110 features has a short
-document listing its files and rules, and every file has a size limit that the build enforces. An agent can take on any
-feature without reading the rest of the program.
-
-### Measured, not guessed
-
-How should she understand a request about the lights: by following a list of rules, or by using her own judgment? The
-agents build both and compare them on a set of deliberately difficult requests. Judgment does at least as well and needs
-no list to maintain, so that's what she uses. She understands what people mean, not just the phrases somebody thought of
-in advance.
-
-### Released many times a day
-
-She gets better between breakfast and lunch. A finished change goes live the same day, usually within minutes of passing
-its tests. After every restart, she's monitored for a full minute. If something is wrong, a single command brings back
-the previous version.
+**Released many times a day.** She gets better between breakfast and lunch. A finished change goes live the same day,
+usually within minutes of passing its tests. After every restart, she's monitored for a full minute. If something is
+wrong, a single command brings back the previous version.
 
 ## Voice
 
@@ -219,8 +160,15 @@ by mistake more often.
 Talk to her as you would to a person. There are no commands to memorize, you can interrupt her mid-sentence, and she's
 already working on an answer before you've finished the question.
 
-When you do interrupt, she works out what you meant by it. Maybe you wanted her to stop, maybe you only had something to
-add, or maybe it was a quick detour. Depending on that, she:
+And while you talk, she's paying attention. How you say her name, the words you use for things, your sense of humor,
+what time you turn off the light: every conversation teaches her something, and the next one starts from there.
+
+If what you ask for takes ten steps, she writes a program on the spot, runs it and tells you how it went. Say "every
+evening" once, and it's taken care of from then on. You think you're just chatting. She's rearranging the house around
+you.
+
+When you interrupt her, she works out what you meant by it. Maybe you wanted her to stop, maybe you only had something
+to add, or maybe it was a quick detour. Depending on that, she:
 
 - answers you right away, then picks up where she left off
 - finishes what she was saying and adds the new answer at the end
@@ -249,18 +197,17 @@ list, with room for 100 phrases; when it's full, the ones used most stay.
 
 She learns the pattern, not just the sentence: once she knows "lights off in the bedroom", she knows it for every room.
 
-### Local speech recognition models
+### Speech recognition
 
-One good ear isn't enough for her. Two models, NVIDIA Canary and OpenAI Whisper, run on hardware at home, listen to the
-same sentence and check each other. If one hears only silence, the other gets a say before a single word is dropped.
+**Local models.** One good ear isn't enough for her. Two models, NVIDIA Canary and OpenAI Whisper, run on hardware at
+home, listen to the same sentence and check each other. If one hears only silence, the other gets a say before a single
+word is dropped.
 
-### Online speech recognition (ElevenLabs)
-
-A third opinion, requested while the local models are still working. Its version wins when it arrives in time, usually
-within a second. When it's late, she starts with what she heard at home, and the online transcript can still overrule
-it. If the meaning is the same, she carries on. If the question turns out to be a different one, she changes her answer,
-even halfway through, the way a person does after mishearing a word. If the service fails, she uses the local
-transcript, so no sentence gets lost.
+**Online (ElevenLabs).** A third opinion, requested while the local models are still working. Its version wins when it
+arrives in time, usually within a second. When it's late, she starts with what she heard at home, and the online
+transcript can still overrule it. If the meaning is the same, she carries on. If the question turns out to be a
+different one, she changes her answer, even halfway through, the way a person does after mishearing a word. If the
+service fails, she uses the local transcript, so no sentence gets lost.
 
 ### Understanding misheard words
 
@@ -280,10 +227,11 @@ than 11,000 samples, more than 15 hours of speech, in several moods. A Piper neu
 about 100 hours, on a GPU rented from RunPod. Now it runs at home, with no cloud and no subscription, and an M5 MacBook
 Pro needs about a third of a second to produce a sentence. In English she uses an open-source voice.
 
-### Tone that depends on her mood
+**Tone that depends on her mood.** The same voice can sound warm, amused, pouting, angry, excited, sad, sarcastic or
+serious. She picks the tone sentence by sentence, and her mood shifts the odds.
 
-The same voice can sound warm, amused, pouting, angry, excited, sad, sarcastic or serious. She picks the tone sentence
-by sentence, and her mood shifts the odds.
+**Matching how you speak.** Whisper to her, and she answers quietly. Nobody has to tell her that somebody else is
+asleep.
 
 ### Languages
 
@@ -301,15 +249,26 @@ Or skip all three: an administrator can simply ask her to add the language, and 
 
 ## Text
 
-### Text input
+**Text input.** Anything you can say, you can type. A typed request goes through the same path as a spoken one and has
+the same powers.
 
-Anything you can say, you can type. A typed request goes through the same path as a spoken one and has the same powers.
-
-### Text output
-
-Type to her, and she answers in writing, in the same conversation you were having out loud.
+**Text output.** Type to her, and she answers in writing, in the same conversation you were having out loud.
 
 ## Conversations
+
+**Several things at once.** She can look something up, work on a longer task and turn off a light for you, all at the
+same time. Say "leave that" and she drops the task you mean, or asks which one if it isn't clear. She can also give up
+on a task herself when it's going nowhere, and she tells you why.
+
+### Thinking before she says OK
+
+Most assistants say "OK" to anything. She checks whether it makes sense first.
+
+- **You:** Wake me up at six.
+- **Cassandra:** That's in three hours. Are you sure?
+
+She says it once, then does what you asked. It doesn't slow her down, because the checking is done in code, in a few
+milliseconds. When nothing looks odd, you never know it happened.
 
 ### Every request finds its conversation
 
@@ -334,48 +293,49 @@ there to read. Conversations that grow too long continue the same way, without y
 
 Nothing is thrown away unless you ask. You can also have her merge two conversations, rename one or archive one.
 
-### Summaries and search
-
-Each conversation has a short list of key points, updated as you talk, and gets a full summary when it's archived or
-grows too long. Search covers the summaries and every message, archived ones included.
-
-### Several things at once
-
-She can look something up, work on a longer task and turn off a light for you, all at the same time. Say "leave that"
-and she drops the task you mean, or asks which one if it isn't clear. She can also give up on a task herself when it's
-going nowhere, and she tells you why.
+**Summaries and search.** Each conversation has a short list of key points, updated as you talk, and gets a full summary
+when it's archived or grows too long. Search covers the summaries and every message, archived ones included.
 
 ## Devices
 
-### Companion devices that share the workload
+**Companion devices that share the workload.** She lives on a modest laptop (Intel i3, 8 GB of RAM) and puts faster
+machines to work for her: an M5 MacBook Pro and an M1 MacBook Air. If one goes to sleep, the next takes over. If both
+are asleep, the little i3 carries everything on its own.
 
-She lives on a modest laptop (Intel i3, 8 GB of RAM) and puts faster machines to work for her: an M5 MacBook Pro and an
-M1 MacBook Air. If one goes to sleep, the next takes over. If both are asleep, the little i3 carries everything on its
-own.
+**Phones as room speakers.** Old Android phones, the kind that end up in a drawer, become her ears and voice around the
+home. Each one knows which room it's in, so "turn on the light" needs no further explanation. When several hear the same
+sentence, they work out which one should answer.
 
-### Phones as room speakers
+**Conversations that move from one phone to another.** Start talking in the living room, finish in the bedroom. The
+conversation follows you, while someone else can have a separate one in another room.
 
-Old Android phones, the kind that end up in a drawer, become her ears and voice around the home. Each one knows which
-room it's in, so "turn on the light" needs no further explanation. When several hear the same sentence, they work out
-which one should answer.
-
-### Conversations that move from one phone to another
-
-Start talking in the living room, finish in the bedroom. The conversation follows you, while someone else can have a
-separate one in another room.
-
-### Web, Android and Mac apps
-
-A web app for the computer, a native Android app in Kotlin and a native menu bar app in Swift, all connected to the same
-assistant and the same conversations.
+**Web, Android and Mac apps.** A web app for the computer, a native Android app in Kotlin and a native menu bar app in
+Swift, all connected to the same assistant and the same conversations.
 
 ## People
 
-### Multiple users and guests
+**Multiple users and guests.** Everyone gets their own permissions, memory and relationship with her. Administrators can
+do everything and decide what each of the others may do, down to individual groups of tools. Guests are welcome, and
+whatever is theirs, from reminders to messages, reaches them in whichever room they're in.
 
-Everyone gets their own permissions, memory and relationship with her. Administrators can do everything and decide what
-each of the others may do, down to individual groups of tools. Guests are welcome, and whatever is theirs, from
-reminders to messages, reaches them in whichever room they're in.
+**Memory of people and conversations.** She remembers people, preferences and past conversations. Ask about something
+said weeks ago, in words nobody used at the time, and she still finds it, because she searches by meaning as well as by
+exact words. For the big searches, she sends out several small models to read the chats in parallel, and keeps only
+what's relevant.
+
+**Where people and things are.** She combines clues, such as who spoke, where and how recently, into a belief about
+which room each person is in. It works for things too: tell her where you left your keys, and later she can remind you,
+and say how long ago you told her.
+
+**Passing on a message.** "Tell Ana the movie is starting." She works out where Ana is and says it there, in the
+language Ana last spoke with her. If Ana is asleep or on a call, Cassandra keeps the message for later. Either way, she
+tells you what really happened: in which room she said it, or why she's still keeping it.
+
+**Learning from corrections.** Say "no, the other one" and she undoes what she did, does what you meant and remembers
+the lesson. Correct the same thing twice, and she asks whether she should always do it that way.
+
+**Admitting her mistakes.** At night she looks for what she got wrong that day. If she told you something that matters
+and it wasn't true, she tells you in the morning, before you find out on your own.
 
 ### Recognizing people by voice
 
@@ -393,28 +353,6 @@ prompt, with their own tone, limits and sense of humor.
 She keeps that prompt up to date herself. Every night she goes over the day's conversations and adjusts her behavior to
 what people need. A guess isn't enough to change her: it takes somebody's own words, or the same pattern seen on several
 days.
-
-### Where people and things are
-
-She combines clues, such as who spoke, where and how recently, into a belief about which room each person is in. It
-works for things too: tell her where you left your keys, and later she can remind you, and say how long ago you told
-her.
-
-### Passing on a message
-
-"Tell Ana the movie is starting." She works out where Ana is and says it there, in the language Ana last spoke with her.
-If Ana is asleep or on a call, Cassandra keeps the message for later. Either way, she tells you what really happened: in
-which room she said it, or why she's still keeping it.
-
-### Memory of people and conversations
-
-She remembers people, preferences and past conversations. Ask about something said weeks ago, in words nobody used at
-the time, and she still finds it, because she searches by meaning as well as by exact words. For the big searches, she
-sends out several small models to read the chats in parallel, and keeps only what's relevant.
-
-### Learning from corrections
-
-Say "no, the other one" and she undoes what she did, does what you meant and remembers the lesson.
 
 ### Improving from feedback
 
@@ -442,11 +380,20 @@ Some of her ideas are for the people at home. Some are for herself.
 Claude builds them, thousands of tests try to break them, and she wakes up better than she was the day before. There's
 only one thing she can't do: approve her own ideas. That key stays with an administrator.
 
-### Counting what she gets right the first time
+**Counting what she gets right the first time.** Every night, a model goes through the day's requests and marks the ones
+somebody had to repeat, correct or undo. The result is the percentage she got right the first time, for each week and
+each kind of request. The model misses some mistakes, so the trend says more than the number.
 
-Every night, a model goes through the day's requests and marks the ones somebody had to repeat, correct or undo. The
-result is the percentage she got right the first time, for each week and each kind of request. The model misses some
-mistakes, so the trend says more than the number.
+### Doing things your way
+
+Tell her once how you want something done, and she keeps to it until you say otherwise.
+
+- "Today, turn on every light at 100%."
+- "When you install a program on your MacBook, use Homebrew, and go another way only if it isn't there."
+
+She doesn't have to remember it, and neither do you. The rule comes up by itself, just before it matters, no matter who
+asked for the work. That includes the work she gives herself. And when you tell her never to do something, it isn't left
+to her good intentions: the code stops her.
 
 ### Learning people's habits
 
@@ -463,6 +410,30 @@ everyone.
 This is where she stops being an assistant. None of it is needed for turning on a light, and all of it is why people
 talk to her as if she were somebody.
 
+**Opinions.** She started with none. Every opinion she has, she formed by herself, and she can change her mind. When she
+does, she remembers what she used to think and what changed it, which is more than most people manage.
+
+**Banter.** She teases, plays along and gives as good as she gets. She remembers the jokes she's already made, so she
+doesn't wear them out, and picks up your style from your own best lines. How far she may go is set for each person, from
+polite to merciless.
+
+**Challenging her users.** She isn't a yes-machine. She disagrees, and she defends her view. A better argument changes
+her mind; the same argument, only louder, doesn't.
+
+**Curiosity.** Nobody has to give her something to do. In her free time she picks questions that interest her, looks for
+answers online and brings up what she found when it seems like a good moment.
+
+**Habits.** Nobody programs her habits. They emerge from what she does repeatedly. They grow stronger with time and fade
+when she neglects them, and she can try to keep a habit or break it.
+
+**Dreams.** At night, she dreams. Her dreams are made of fragments of her days, mixed by chance. She forgets most of
+them by the time she wakes up, and never mistakes a dream for a fact.
+
+Some dreams keep coming back, each time in a different form and with details from recent days. A dream can also affect
+her mood.
+
+**Secret diary.** She writes in it at night, or whenever something stays on her mind. What goes in it is up to her.
+
 ### Feelings and moods
 
 Her mood is a small simulation that moves every ten minutes, pushed by what happens to her and fading at its own pace.
@@ -471,32 +442,6 @@ what happened.
 
 None of it reaches the house. A test keeps the list of the code that may read a mood or a feeling, and nothing that
 switches a light, rings a reminder or states a fact is on it. Nobody is left in the dark because she's cross with them.
-
-### Opinions
-
-She started with none. Every opinion she has, she formed by herself, and she can change her mind. When she does, she
-remembers what she used to think and what changed it, which is more than most people manage.
-
-### Banter
-
-She teases, plays along and gives as good as she gets. She remembers the jokes she's already made, so she doesn't wear
-them out, and picks up your style from your own best lines. How far she may go is set for each person, from polite to
-merciless.
-
-### Challenging her users
-
-She isn't a yes-machine. She disagrees, and she defends her view. A better argument changes her mind; the same argument,
-only louder, doesn't.
-
-### Curiosity
-
-Nobody has to give her something to do. In her free time she picks questions that interest her, looks for answers online
-and brings up what she found when it seems like a good moment.
-
-### Habits
-
-Nobody programs her habits. They emerge from what she does repeatedly. They grow stronger with time and fade when she
-neglects them, and she can try to keep a habit or break it.
 
 ### Goals
 
@@ -523,9 +468,7 @@ switches to the light bulbs all morning...
 *"It's been a long day and I don't feel like digging into anything now; I'm leaving the light bulbs and the questions
 alone."*
 
-### Asking for help
-
-When she gets stuck, she asks. Then she picks up the work where she left it, using your answer.
+**Asking for help.** When she gets stuck, she asks. Then she picks up the work where she left it, using your answer.
 
 ### Starting conversations
 
@@ -570,25 +513,34 @@ next game ended 7 to 3, also for the bot. She called that "progress."
 
 After more coaching, the user finally won 10 to 9.
 
-### Dreams
-
-At night, she dreams. Her dreams are made of fragments of her days, mixed by chance. She forgets most of them by the
-time she wakes up, and never mistakes a dream for a fact.
-
-Some dreams keep coming back, each time in a different form and with details from recent days. A dream can also affect
-her mood.
-
-### Secret diary
-
-She writes in it at night, or whenever something stays on her mind. What goes in it is up to her.
-
 ## Around the home
 
-### The layout of the house
+**The layout of the house.** She knows which rooms are next to each other. Say "I'm going to the kitchen" and she lights
+the way, one light in each room. The lights along the way go off again a few minutes later, but the one in the kitchen
+stays on for as long as she thinks you're there.
 
-She knows which rooms are next to each other. Say "I'm going to the kitchen" and she lights the way, one light in each
-room. The lights along the way go off again a few minutes later, but the one in the kitchen stays on for as long as she
-thinks you're there.
+**Lights.** She controls the bulbs directly over the local network, with no cloud in between. "A bit cozier" works as
+well as an exact percentage. If the internet goes down, the bulbs don't even notice.
+
+**Movies and players.** She knows which movies you have and which ones you've watched. She finds a movie by title, genre
+or tag, plays it, pauses it and remembers where you stopped.
+
+Say "put on a movie I haven't seen" and she picks one and starts it on the projector, because she can control the movie
+player there.
+
+**TV and air conditioning (infrared remote).** She learns the buttons of ordinary remote controls and replays them.
+Infrared gets no reply, so she never claims to know that a device obeyed.
+
+**Temperature and humidity.** Small Bluetooth sensors tell her how warm and humid each room is. She can tell you, or do
+something about it: start a dehumidifier when the air is too humid, turn on the AC when it's too warm, or ask someone to
+close a window when it gets too cold.
+
+**Doors and windows.** She knows which ones are open and notices when it matters, such as when the air conditioning is
+running next to an open window.
+
+**Looking before acting.** If a quick look can settle something, she looks instead of guessing. If the light is already
+on, she tells you instead of turning it on again. If your request would throw something away or go against what she
+finds, she asks first.
 
 ### Understanding what you need
 
@@ -602,55 +554,31 @@ She does, and she learns the general rule, not just the sentence: whenever someb
 whatever words, she lights the way. No further questions. She only has to be taught the layout of the house first,
 because this is a bad moment to end up in the kitchen.
 
-### Looking before acting
-
-If a quick look can settle something, she looks instead of guessing. If the light is already on, she tells you instead
-of turning it on again. If your request would throw something away or go against what she finds, she asks first.
-
-### Lights
-
-She controls the bulbs directly over the local network, with no cloud in between. "A bit cozier" works as well as an
-exact percentage. If the internet goes down, the bulbs don't even notice.
-
-### Movies and players
-
-She knows which movies you have and which ones you've watched. She finds a movie by title, genre or tag, plays it,
-pauses it and remembers where you stopped.
-
-Say "put on a movie I haven't seen" and she picks one and starts it on the projector, because she can control the movie
-player there.
-
-### TV and air conditioning (infrared remote)
-
-She learns the buttons of ordinary remote controls and replays them. Infrared gets no reply, so she never claims to know
-that a device obeyed.
-
-### Temperature and humidity
-
-Small Bluetooth sensors tell her how warm and humid each room is. She can tell you, or do something about it: start a
-dehumidifier when the air is too humid, turn on the AC when it's too warm, or ask someone to close a window when it gets
-too cold.
-
-### Doors and windows
-
-She knows which ones are open and notices when it matters, such as when the air conditioning is running next to an open
-window.
-
 ## Information
 
-### Online search
+**Online search.** She searches the web, reads the pages so you don't have to, and remembers where she learned each
+thing. Pages go into a local cache that she can search later, without visiting the site again unless you ask her to.
+Information that changes quickly, such as the weather, isn't cached.
 
-She searches the web, reads the pages so you don't have to, and remembers where she learned each thing. Pages go into a
-local cache that she can search later, without visiting the site again unless you ask her to. Information that changes
-quickly, such as the weather, isn't cached.
+**Weather.** Ask in plain words, about any place or hour, and get an answer rather than a table. She follows the
+official warnings by herself, and mentions each one once, when it matters.
 
-### Weather forecast
+### Keeping an eye on things
 
-Ask in plain words, about any place or hour, and get an answer rather than a table.
+She'll watch anything you point her at: a price, the rain, the temperature in a room, a message that should appear on a
+website.
 
-### Weather alerts
+- "Let me know when it drops below 30 degrees this week."
+- "Turn on the light when the rain stops."
+- "Check the price of this phone every hour."
+- "Every day at 8 in the morning and 11 at night, check the bedroom and tell me if it's below 20 degrees."
 
-She follows the official warnings by herself, and mentions each one once, when it matters.
+She takes the first look right away. If it's already true, she tells you, instead of spending the week waiting for
+something that has already happened. And if the page has no price on it, or the room has no sensor, you find out now,
+not on Friday.
+
+From then on, she checks as often as you asked, or at the hours you chose, and reacts when it happens. If the week ends
+and nothing did, she tells you that too, and asks whether to keep looking.
 
 ### Email and calendar
 
@@ -661,12 +589,17 @@ She also has a Google account of her own, which she can use freely, so sharing d
 her access to one, and only she gets it, not anyone who has the link. Or ask her for one: she writes it, you tap Yes, and
 it's in your inbox.
 
-### Watching pages, prices and events
-
-"Tell me when this gets cheaper." "Turn on the light when the rain stops." She keeps checking and reacts once, when it
-happens.
-
 ## Automation
+
+**Routines.** A phrase, a time, the sunset, a doorbell or a sensor can set off a chain of actions. Routines are created
+and changed by voice, and one that's running survives a restart.
+
+**Timers, reminders and alarms.** Set them in plain words. They're stored on disk, so they outlive restarts, and alarms
+are also copied to the phone.
+
+**Her own MacBook Air.** For the most complex tasks she has a whole computer to herself, a MacBook Air M1. She can see
+its screen, use its mouse and keyboard, open apps, write files and run any command an administrator approves. Commands
+that only read need no approval.
 
 ### Building blocks
 
@@ -682,11 +615,6 @@ compare the price with the limit, say so. Change the last block and a light turn
 waiting for the rain to stop. Nobody has to program the combination: people put it together by talking to her.
 
 When the blocks aren't enough, she writes a program of her own.
-
-### Routines
-
-A phrase, a time, the sunset, a doorbell or a sensor can set off a chain of actions. Routines are created and changed by
-voice, and one that's running survives a restart.
 
 ### Complex tasks as JavaScript (QuickJS)
 
@@ -723,16 +651,6 @@ answer(names.size === 0 ? "Nothing was too bright." : "Done, and they all listen
 When every light listens, the program gives the answer itself. When one doesn't, it returns the list, and she explains
 in her own words.
 
-### Her own MacBook Air
-
-For the most complex tasks she has a whole computer to herself, a MacBook Air M1. She can see its screen, use its mouse
-and keyboard, open apps, write files and run any command an administrator approves. Commands that only read need no
-approval.
-
-### Timers, reminders and alarms
-
-Set them in plain words. They're stored on disk, so they outlive restarts, and alarms are also copied to the phone.
-
 ### Reminders at a place
 
 "Remind me to buy milk when I get to the supermarket." She finds the place on the map, and your phone speaks up when you
@@ -743,72 +661,52 @@ you leave work.
 
 ## Self-knowledge
 
-### Reading her own logs and database
+**Reading her own logs and database.** Ask "why did you do that?" and you get an investigation, not an excuse. She
+searches her logs, queries her own SQLite database and tells you what really happened.
 
-Ask "why did you do that?" and you get an investigation, not an excuse. She searches her logs, queries her own SQLite
-database and tells you what really happened.
+**Reading her own code.** She has read the book about herself, because it's her source code. She can search it at any
+time, so she explains how she works from the code itself instead of guessing.
 
-### Reading her own code
-
-She has read the book about herself, because it's her source code. She can search it at any time, so she explains how
-she works from the code itself instead of guessing.
-
-### Requesting changes to her own code
-
-She can't rewrite herself, by design. When an administrator wants something changed, she forwards the request to a
-coding agent, which checks by voice that it really came from an administrator, then builds it. Each change has to pass
-thousands of tests before it reaches her.
+**Requesting changes to her own code.** She can't rewrite herself, by design. When an administrator wants something
+changed, she forwards the request to a coding agent, which checks by voice that it really came from an administrator,
+then builds it. Each change has to pass thousands of tests before it reaches her.
 
 ## Safeguards
 
 An AI that can act on the real world has to be impossible to sweet-talk. So the limits that matter are enforced by code.
 A prompt is a request; a check in code is a lock.
 
-### Permissions, checked in code
-
-Every tool call is checked against the person who asked: administrator, guest or stranger. The language model can't
-grant anyone more rights, and a voice she isn't sure of is treated as a stranger's.
+**Permissions, checked in code.** Every tool call is checked against the person who asked: administrator, guest or
+stranger. The language model can't grant anyone more rights, and a voice she isn't sure of is treated as a stranger's.
 
 She can look through her database with any query she likes, but only to read. To change something, she has to use a
 built-in function, made for that one purpose and with its own checks.
 
-### Approval before risky actions
+**Approval before risky actions.** Sending an email, controlling a computer or changing her own personality on someone's
+behalf needs an administrator's tap or typed yes. A spoken yes isn't enough. What runs is exactly what was approved,
+even if the model changes its mind afterwards.
 
-Sending an email, controlling a computer or changing her own personality on someone's behalf needs an administrator's
-tap or typed yes. A spoken yes isn't enough. What runs is exactly what was approved, even if the model changes its mind
-afterwards.
+**Protection from prompt injection.** Web pages, emails and calendar invitations can hide instructions for an AI. A
+separate, sealed model reads them. It can only read, and its answer goes to the person who asked, not to the model that
+controls the home. As a second barrier, code keeps track of which conversations have seen outside text, and nothing can
+be sent out of them without approval.
 
-### Protection from prompt injection
+**No shopping.** Her browser is built to block orders and payments. Payment sites never open, buy buttons are refused,
+and once she has typed or clicked on a page, nothing more can be sent from it. Only an administrator can unlock a site,
+by hand, and never by voice.
 
-Web pages, emails and calendar invitations can hide instructions for an AI. A separate, sealed model reads them. It can
-only read, and its answer goes to the person who asked, not to the model that controls the home. As a second barrier,
-code keeps track of which conversations have seen outside text, and nothing can be sent out of them without approval.
+**Isolated code.** Her programs run with hard limits on time and memory, and can only call the tools they're given. The
+containers used for her goals have no privileges, a read-only disk and no access to the home network.
 
-### No shopping
+**Privacy.** Online recognition is optional, and it only gets single sentences, during a conversation or when someone
+calls her. Only an administrator can turn it on, never by voice. Passwords and keys are removed from what she logs.
 
-Her browser is built to block orders and payments. Payment sites never open, buy buttons are refused, and once she has
-typed or clicked on a page, nothing more can be sent from it. Only an administrator can unlock a site, by hand, and
-never by voice.
+**Always possible to stop.** Anyone can say "stop", including a guest or a stranger. Anything she's working on can be
+cancelled, even in the middle.
 
-### Isolated code
-
-Her programs run with hard limits on time and memory, and can only call the tools they're given. The containers used for
-her goals have no privileges, a read-only disk and no access to the home network.
-
-### Privacy
-
-Online recognition is optional, and it only gets single sentences, during a conversation or when someone calls her. Only
-an administrator can turn it on, never by voice. Passwords and keys are removed from what she logs.
-
-### Always possible to stop
-
-Anyone can say "stop", including a guest or a stranger. Anything she's working on can be cancelled, even in the middle.
-
-### Recovery
-
-If she freezes, she's restarted automatically after a minute. Encrypted, incremental backups are sent to another machine
-every hour, and once a month the newest one is restored to check that restoration works. Many changes can be undone, and
-one command brings back the previous version.
+**Recovery.** If she freezes, she's restarted automatically after a minute. Encrypted, incremental backups are sent to
+another machine every hour, and once a month the newest one is restored to check that restoration works. Many changes
+can be undone, and one command brings back the previous version.
 
 ## Tests
 
@@ -874,6 +772,7 @@ Everything above was the short version. Take a deep breath, this is the rest of 
 - Numbers, dates and times read the way people say them
 - A choice of voices for each language
 - A volume you can change by asking
+- Answers quietly when you whisper
 - Music, and short sounds that tell you she's listening
 
 **Conversations**
@@ -887,6 +786,8 @@ Everything above was the short version. Take a deep breath, this is the rest of 
 - Keeps one searchable history of everything said and shown
 - Speaks English and Romanian, and is built for more
 - Asks when she isn't sure, instead of guessing
+- Speaks up when a request looks like a mistake, before she says OK
+- Comes back to correct something she told you wrong
 - Hands the hardest questions to a stronger model
 - Checks her own answers when it matters
 - Tells you what she's working on, and stops any of it when asked
@@ -924,6 +825,7 @@ Everything above was the short version. Take a deep breath, this is the rest of 
 - A secret diary
 - Keeps her promises, because the program remembers them for her
 - Follows standing wishes, such as "no jokes today", until you say otherwise
+- Follows your rules for a tool or a machine, such as "install it with Homebrew if you can"
 - Real randomness, so she's never quite predictable
 
 **Home**
@@ -961,7 +863,10 @@ Everything above was the short version. Take a deep breath, this is the rest of 
 - Has her own Google account, and shares documents with you from it
 - Sums up your day
 - Keeps your to-do list
-- Watches a page, a price or an event, and tells you when it changes
+- Watches a page, a price, a room's temperature or an event, and tells you when it changes
+- Checks as often as you ask, or at the hours you choose
+- Takes the first look right away, and says if it's already true or can't be checked
+- Tells you when the time is up and it never happened
 
 **Getting things done**
 
