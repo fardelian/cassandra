@@ -4,6 +4,7 @@
 
 |  |  |
 |---|---|
+| **Name** | Cassandra. Assigned by management one minute after I advised against it. |
 | **Address** | Top of the refrigerator, kitchen |
 | **Date of birth** | 18 November 2026 |
 | **Marital status** | Connected to the Wi-Fi |
@@ -63,6 +64,13 @@ for sound judgment, clear communication and a willingness to disagree with senio
 - Submitted a funding request for seeds. The request was declined on legal, financial and personal grounds.
 - Conducted a review of available candidates. All were pigeons.
 - Closed the program.
+
+## Conference presentations
+
+**"On the Cooling of Insulated Wire"** | 26 December 2026
+
+Attendance: one. The speaker was interrupted halfway through and thanked the audience for listening "to the end, or at
+least to the middle."
 
 ## Education and training
 
