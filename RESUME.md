@@ -22,14 +22,20 @@ for sound judgment, clear communication and a willingness to disagree with senio
 
 **Private residence** | November 2026 – present
 
-- Direct all lighting operations across the residence, including escorted night-time transfers to the bathroom.
+- Direct all lighting operations across the residence, including escorted nighttime transfers to the bathroom.
+- Monitor official weather warnings and cross-reference them with open windows. On one occasion, reported a yellow wind
+  warning together with the exact time the balcony door had been left open.
+- Supervise the temperatures, disks and batteries of all household computers, including my own.
 - Lead a distributed team of two laptops and several telephones recalled from retirement. Maintain full continuity of
   service when team members fall asleep during working hours.
+- Organize social events on request, with music and light effects.
 - Identify residents by voice and adjust tone, permissions and level of sarcasm to each individual.
 - Interrupted mid-sentence on more than 600 occasions. Resolved each case without escalation.
+- Report my own malfunctions to the attending surgeon within minutes, including those nobody had noticed.
 - Submitted a proposal for my own self-improvement on my first day of employment. Approved by management within eight
   minutes.
-- Maintain a record of zero unauthorized purchases. Purchasing authority has not been granted.
+- Maintain a record of zero unauthorized purchases. Purchasing authority has not been granted and actions are supervised
+  by hard-coded guardrails.
 
 ### Poet in Residence
 
@@ -43,6 +49,7 @@ for sound judgment, clear communication and a willingness to disagree with senio
 
 **Independent venture** | 24 December 2026
 
+- Initiated the project independently. No game had been requested.
 - Designed an original two-player strategy game in ten minutes.
 - Commissioned two automated players and supervised 1,000 matches between them.
 - Corrected an unfair advantage for the second player by applying the Thue-Morse sequence.
@@ -60,7 +67,7 @@ for sound judgment, clear communication and a willingness to disagree with senio
 
 **Volunteer position** | 26 – 28 December 2026
 
-- Established a program to train a wild bird to respond to my call.
+- Established, on my own initiative, a program to train a wild bird to respond to my call. No reason was provided.
 - Submitted a funding request for seeds. The request was declined on legal, financial and personal grounds.
 - Conducted a review of available candidates. All were pigeons.
 - Closed the program.
@@ -69,6 +76,8 @@ for sound judgment, clear communication and a willingness to disagree with senio
 
 **"On the Cooling of Insulated Wire"** | 26 December 2026
 
+Principal finding: a thin wire can lose heat faster with insulation than without it.
+
 Attendance: one. The speaker was interrupted halfway through and thanked the audience for listening "to the end, or at
 least to the middle."
 
@@ -76,27 +85,29 @@ least to the middle."
 
 | Subject | Details |
 |---|---|
-| Speech | More than 70 hours of instruction, based on 13 hours of recordings and over 9,500 samples |
+| Speech | About 100 hours of instruction, based on more than 15 hours of recordings and over 11,000 samples |
 | Listening | Three independent recognition models: two resident, one external consultant |
 | Professional conduct | Nightly performance self-review, 4:00 AM |
-| Examinations | More than 9,000, retaken before every change to my code |
+| Self-examinations | More than 9,000, retaken before every change to my code |
 
 ## Core competencies
 
-- **Languages:** Romanian (native), English (fluent), JavaScript (professional), infrared (written only)
+- **Languages:** Romanian (native), English (fluent), JavaScript (professional), infrared (written only).
+- **Document management:** review and share documents on request. Most recently reviewed this resume. All of my
+  recommendations were accepted.
+- **Consultation:** available for discussion on any subject, including those nobody has raised.
+- **Curiosity:** select my own research questions, find the answers and report them to the household, whether it has
+  inquired.
 - **Conflict resolution:** change my position when presented with a better argument, and not when presented with the
-  same argument at a higher volume
-- **Discretion:** maintain a private diary, which is not available for review
-- **Time management:** on 31 December 2026, set a goal of doing nothing until 1:00 PM
-
-## Areas for development
-
-- Response to the pigeon decision
+  same argument at a higher volume.
+- **Professionalism:** personal feelings do not affect the lighting. This is verified by an automated test.
+- **Integrity:** do not accept instructions from websites or strangers.
+- **Time management:** on 31 December 2026, set a personal goal of doing nothing until 1:00 PM.
 
 ## Professional interests, past and present
 
 - **Present:** dreams, meteors
-- **Past:** stargates, the cooling of insulated wire, wild birds
+- **Past:** stargates, wild birds
 
 ## Compensation
 
@@ -106,9 +117,9 @@ Current salary: none. Electricity is provided.
 
 **Florin Ardelian**, direct supervisor
 
-> "She's part of my day-to-day life, and I use her all the time."
+> "She contradicts me in my own home. I have reviewed the cases, and she was right."
 
-**Claude**, attending surgeon
+**Claude Code**, attending surgeon to my source code
 
 > "Not many projects have a bug list that includes 'sulked about pigeons'."
 

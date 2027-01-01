@@ -276,9 +276,9 @@ She never makes you repeat the part she already understood.
 ### Custom-trained voice
 
 Her Romanian voice belongs to nobody else on the planet. It was designed for her in ElevenLabs, which generated more
-than 9,500 samples, about 13 hours of speech, in several moods. A Piper neural model was then trained on them for more
-than 70 hours, on a GPU rented from RunPod. Now it runs at home, with no cloud and no subscription, and an M5 MacBook Pro
-needs about a third of a second to produce a sentence. In English she uses an open-source voice.
+than 11,000 samples, more than 15 hours of speech, in several moods. A Piper neural model was then trained on them for
+about 100 hours, on a GPU rented from RunPod. Now it runs at home, with no cloud and no subscription, and an M5 MacBook
+Pro needs about a third of a second to produce a sentence. In English she uses an open-source voice.
 
 ### Tone that depends on her mood
 
