@@ -6,7 +6,9 @@
 
 **Meet Cassandra: the assistant other assistants would ask for help.**
 
-Or let her [introduce herself](meet-cassandra.mp3). Turn the sound on.
+Or let her introduce herself ([MP3](meet-cassandra.mp3)). Turn the sound on.
+
+https://github.com/user-attachments/assets/0835ff1c-1e6e-4587-8d4b-d0e10af8cc18
 
 Her résumé is available [on request](RESUME.md).
 
