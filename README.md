@@ -4,6 +4,8 @@
 
 **Meet Cassandra: the assistant other assistants would ask for help.**
 
+Her résumé is available [on request](RESUME.md).
+
 Most assistants set a timer and forget you exist. Cassandra runs the house, knows who's talking, follows the
 conversation from room to room and remembers what you told her weeks ago. She writes her own programs when a task gets
 complicated, and tells you to your face when she thinks you're wrong.
@@ -274,9 +276,9 @@ She never makes you repeat the part she already understood.
 ### Custom-trained voice
 
 Her Romanian voice belongs to nobody else on the planet. It was designed for her in ElevenLabs, which generated more
-than 6,000 samples, about nine hours of speech. A Piper neural model was then fine-tuned on them, on a GPU rented from
-RunPod. Now it runs at home, with no cloud and no subscription, and an M5 MacBook Pro needs about a third of a second to
-produce a sentence. In English she uses an open-source voice.
+than 9,500 samples, about 13 hours of speech, in several moods. A Piper neural model was then trained on them for more
+than 70 hours, on a GPU rented from RunPod. Now it runs at home, with no cloud and no subscription, and an M5 MacBook Pro
+needs about a third of a second to produce a sentence. In English she uses an open-source voice.
 
 ### Tone that depends on her mood
 
@@ -655,8 +657,9 @@ She follows the official warnings by herself, and mentions each one once, when i
 She can read the inbox and the calendar, and sum up the day. The inbox is opened in a separate virtual machine that can
 only read it, so she can't send an email from it by accident.
 
-She also has a Google account of her own, which she can use freely. That makes it easier to share documents with her:
-you give access only to her, not to anyone who has the link.
+She also has a Google account of her own, which she can use freely, so sharing documents is easy in both directions. Give
+her access to one, and only she gets it, not anyone who has the link. Or ask her for one: she writes it, you tap Yes, and
+it's in your inbox.
 
 ### Watching pages, prices and events
 
@@ -955,6 +958,7 @@ Everything above was the short version. Take a deep breath, this is the rest of 
 - Tells the weather for any place or hour
 - Passes on official weather warnings without being asked
 - Reads email and calendars
+- Has her own Google account, and shares documents with you from it
 - Sums up your day
 - Keeps your to-do list
 - Watches a page, a price or an event, and tells you when it changes
